@@ -16,7 +16,8 @@ Nguồn: `docs/pttk_b04_c02_postgresql.md` (tên tệp trong yêu cầu có lỗ
 Giả định cần xác nhận:
 - Tệp `ocr_invoices.csv` nằm ở `data/processed/`, không nằm trong `data/raw/`. "Vùng raw của C02" là vùng logic đầu vào của C02, không phải thư mục `data/raw/`, vì `data/raw/` bất biến và không được ghi.
 - Cả B04 và C02 dùng chung một cơ sở dữ liệu PostgreSQL, ba schema nằm cạnh nhau.
-- Mỗi hóa đơn xuất ra CSV có `invoice_no` duy nhất trong tập dữ liệu mẫu.
+- Mỗi hóa đơn xuất ra CSV có `invoice_no` duy nhất trong tập dữ liệu mẫu. Nếu hai hóa đơn trùng `invoice_no` nhưng khác nội dung thì ETL coi là `CONFLICT_KEY`.
+- Tệp `.env` chứa mật khẩu không bao giờ được đưa vào repository; chỉ `.env.example` được tạo và theo dõi.
 - Máy phát triển có Docker. Thiếu Docker hoặc Tesseract thì các bài e2e tương ứng được bỏ qua (`skip`), không báo lỗi.
 
 ## Glossary

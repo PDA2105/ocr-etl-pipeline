@@ -12,7 +12,7 @@ Mỗi task nhỏ, có thể giao riêng cho một agent code. Cuối mỗi task 
   - [ ] 1.1 Tạo khung thư mục, hợp đồng dữ liệu mẫu và cấu hình
     - Tạo các gói có `__init__.py`: `src/domain/c02_etl`, `src/application/c02_etl`, `src/infrastructure/etl`, và thư mục `tests/fakes` nếu chưa có.
     - Thêm `openpyxl` vào `requirements.txt`.
-    - Tạo `configs/schemas/ocr_source.yaml`, `branch_a.yaml`, `branch_b.yaml` theo mẫu trong `design.md` (`branch_b.yaml` dùng `format: xlsx` và một `sheet`).
+    - Tạo `configs/schemas/ocr_source.yaml`, `branch_a.yaml`, `branch_b.yaml` theo mẫu trong `design.md`. `branch_a.yaml` dùng cột `txn, day, sku, qty, unit_vnd`; `branch_b.yaml` dùng `format: xlsx`, một `sheet` và cột `id, date, item, quantity, price`.
     - Thêm mục `c02` vào `configs/settings.yaml` (`schemas_dir`, `products_csv`, `reports_dir`). DSN lấy từ biến môi trường `C02_DSN`.
     - Thêm `tests/unit/test_c02_smoke_imports.py` kiểm tra import được các gói rỗng.
     - Chạy `pytest tests/unit -q`.
@@ -206,7 +206,7 @@ Mỗi task nhỏ, có thể giao riêng cho một agent code. Cuối mỗi task 
     - _Requirements: 12.5, 9.5_
 
 - [ ] 11. Script sinh dữ liệu mẫu `scripts/generate_c02_sample_data.py`
-  - Cài đặt `build_products`, `build_branch_a_rows`, `build_branch_b_rows`, `write_sources`, `main` theo `design.md`. Dữ liệu có dòng hợp lệ, trùng chính xác, xung đột khóa, ngày sai, giá âm, SKU lạ, và `txn_id` trùng giữa hai chi nhánh. `products.csv` có SKU `OCR_INVOICE`. Chỉ tạo mới tệp (chế độ `"x"`), tệp đã có thì báo lỗi, không ghi đè.
+  - Cài đặt `build_products`, `build_branch_a_rows`, `build_branch_b_rows`, `write_sources`, `main` theo `design.md`. Tệp `branch_a.csv` có cột `txn, day, sku, qty, unit_vnd` và `branch_b.xlsx` có cột `id, date, item, quantity, price`. Dữ liệu có dòng hợp lệ, trùng chính xác, xung đột khóa, ngày sai, giá âm, SKU lạ, và `txn_id` trùng giữa hai chi nhánh. `products.csv` có SKU `OCR_INVOICE`. Chỉ tạo mới tệp (chế độ `"x"`), tệp đã có thì báo lỗi, không ghi đè.
   - Viết `tests/unit/test_generate_c02_sample_data.py` (ghi vào `tmp_path`): đủ ba tệp, `XLSX` đọc được, có đủ các loại dòng lỗi mong muốn khi chạy qua `validate_staging_row`, chạy lần hai báo lỗi và mã băm tệp cũ không đổi.
   - Chạy `pytest tests/unit/test_generate_c02_sample_data.py -q`.
   - _Requirements: 10.3, 13.4, 13.5_

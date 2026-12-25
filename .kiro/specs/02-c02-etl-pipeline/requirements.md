@@ -13,7 +13,7 @@ Giả định cần xác nhận:
 - `branch_id` của nguồn chi nhánh lấy từ hằng số trong hợp đồng (`SRC_A`, `SRC_B`); của B04 là `SRC_OCR`.
 - Dòng `ocr_invoices.csv` ánh xạ thành giao dịch: `txn_id` là `invoice_no`, `unit_vnd` là `total_vnd`, `qty` là hằng `1`, `sku` là hằng `OCR_INVOICE`. Tệp `products.csv` phải chứa SKU `OCR_INVOICE`.
 - `products.csv` có hai cột `sku`, `name` và nằm ở `data/raw/c02_sources/products.csv`.
-- Tên cột thật của `branch_a.csv` và `branch_b.xlsx` nằm trong các hợp đồng YAML; spec chỉ cố định cấu trúc hợp đồng, không cố định tên cột.
+- Tên cột nguồn theo đề: `branch_a.csv` có `txn, day, sku, qty, unit_vnd`; `branch_b.xlsx` có `id, date, item, quantity, price`. Các tên này được khai báo trong `branch_a.yaml` và `branch_b.yaml`.
 - `row_no` đánh số dòng dữ liệu từ 1, không tính dòng tiêu đề.
 
 ## Glossary

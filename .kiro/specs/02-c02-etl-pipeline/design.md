@@ -110,24 +110,45 @@ Các tệp `ports.py`, `services.py`, `report_writer.py`, `c02_settings_loader.p
 ### Hợp đồng dữ liệu `configs/schemas/*.yaml`
 
 ```yaml
-# branch_a.yaml (tên cột nguồn là ví dụ; khớp với tệp mẫu thật khi sinh dữ liệu)
+# branch_a.yaml (tên cột nguồn theo đề: txn, day, sku, qty, unit_vnd)
 name: branch_a
 path: data/raw/c02_sources/branch_a.csv
 format: csv                  # csv | xlsx
 encoding: utf-8
 delimiter: ","
 sheet: null                  # tên sheet khi format = xlsx
-required_columns: [txn_id, date, sku, qty, unit_price]
+required_columns: [txn, day, sku, qty, unit_vnd]
 columns:                     # trường chuẩn -> tên cột nguồn
-  txn_id: txn_id
-  date: date
+  txn_id: txn
+  date: day
   sku: sku
   qty: qty
-  unit_vnd: unit_price
+  unit_vnd: unit_vnd
 constants:                   # trường chuẩn nhận giá trị hằng
   branch_id: SRC_A
 date_formats: ["%d/%m/%Y"]
 unit_scale: 1                # nhân với giá đã phân tích (ví dụ 1000 nếu nguồn tính theo nghìn đồng)
+```
+
+```yaml
+# branch_b.yaml (tên cột nguồn theo đề: id, date, item, quantity, price)
+name: branch_b
+path: data/raw/c02_sources/branch_b.xlsx
+format: xlsx
+encoding: utf-8
+delimiter: ","
+sheet: Sheet1                # tên sheet thật của tệp mẫu
+required_columns: [id, date, item, quantity, price]
+columns:
+  txn_id: id
+  date: date
+  sku: item
+  qty: quantity
+  unit_vnd: price
+constants:
+  branch_id: SRC_B
+date_formats: ["%Y-%m-%d"]   # định dạng ngày của nguồn B; chỉnh theo tệp mẫu thật nếu khác
+unit_scale: 1
 ```
 
 ```yaml
@@ -592,7 +613,7 @@ Ghi chú về DDL:
 - `run_log` phải tạo trước vì `clean_transactions`, `rejects` và `staging_transactions` tham chiếu nó. Vì vậy `upsert_run_log` chạy đầu tiên trong giao dịch nạp.
 - `CHECK run_log_balanced_when_success` buộc cân bằng ở tầng DB (Requirement 8.7).
 - `UNIQUE (run_id, source_file, row_no)` chặn nạp trùng cùng một dòng.
-- Danh sách `reason` mở rộng từ ví dụ của tài liệu thiết kế (`INVALID_PRICE`, `BAD_DATE`, `UNKNOWN_SKU`, `CONFLICT_KEY`...) thành 6 mã đã chốt.
+- Danh sách `reason` gồm 6 mã đã chốt, bắt buộc có `INVALID_PRICE` (khớp TC11) và `CONFLICT_KEY` (khớp TC08, TC14), cùng `MISSING_KEY`, `BAD_DATE`, `INVALID_QTY`, `UNKNOWN_SKU`.
 - Không dùng `ON DELETE CASCADE`. `purge_run` xóa theo thứ tự `clean_transactions`, `rejects`, `staging_transactions`, rồi giữ nguyên dòng `run_log` để cập nhật.
 
 ### Bản đồ lưu trữ
