@@ -1,0 +1,448 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Tạo khung thư mục, cấu hình công cụ và `configs/settings.yaml`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183677772
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183685707
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183779457
+      }
+    ],
+    "1.2 Tạo `src/domain/b04_ocr/models.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183678785
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183785083
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183823490
+      }
+    ],
+    "2.1 Cài đặt hàm chuẩn hóa trong `src/domain/b04_ocr/rules.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183678863
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183829627
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183911054
+      }
+    ],
+    "2.2 Cài đặt bộ kiểm tra trường và `build_extracted_field`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183678955
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183920048
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184017009
+      }
+    ],
+    "2.6 Cài đặt `resolve_effective_fields`, `is_complete`, `missing_or_invalid`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679003
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184024226
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184148247
+      }
+    ],
+    "2.8 Cài đặt chấm điểm Exact Match": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679051
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184150483
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184231816
+      }
+    ],
+    "3. Checkpoint: domain hoàn chỉnh": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679099
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184236206
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184271117
+      }
+    ],
+    "4.1 Tạo `tests/unit/test_architecture.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679147
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183786827
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183823929
+      }
+    ],
+    "4.2 Cài đặt `src/infrastructure/storage/path_guard.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679204
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183831636
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183911716
+      }
+    ],
+    "5.1 Cài đặt `ImagePreprocessor.inspect` trong `src/infrastructure/ocr/image_preprocessor.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679256
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183833993
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183912695
+      }
+    ],
+    "5.2 Cài đặt `ImagePreprocessor.preprocess` và các hàm ảnh": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679292
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183922342
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184017258
+      }
+    ],
+    "6.1 Cài đặt `src/infrastructure/ocr/tesseract_client.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679328
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183835993
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183913349
+      }
+    ],
+    "7.1 Cài đặt `src/infrastructure/ocr/regex_parser.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679368
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183837566
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183913834
+      }
+    ],
+    "8.1 Cài đặt `src/infrastructure/ocr/file_io.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679407
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183924527
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184017596
+      }
+    ],
+    "9.1 Cài đặt `src/infrastructure/config/settings_loader.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679447
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184026216
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184148899
+      }
+    ],
+    "10. Checkpoint: hạ tầng không cần cơ sở dữ liệu": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679485
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184276314
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184316704
+      }
+    ],
+    "11.1 Tạo `schema.sql` và `postgres_db.py` trong `src/infrastructure/persistence/`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679526
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184322562
+      }
+    ],
+    "11.2 Cài đặt `src/infrastructure/persistence/ocr_repository.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679589
+      }
+    ],
+    "12.1 Tạo `ports.py`, `services.py` và các bản giả trong bộ nhớ": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679625
+      },
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184324781
+      }
+    ],
+    "12.2 Cài đặt `ExtractInvoice.ingest` trong `src/application/b04_ocr/extract_invoice.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679665
+      }
+    ],
+    "12.3 Cài đặt `ExtractInvoice.run`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679703
+      }
+    ],
+    "12.4 Cài đặt `ReviewInvoice.get_review_item`, `list_pending`, `apply_correction`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679741
+      }
+    ],
+    "12.5 Cài đặt `ReviewInvoice.export_csv`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679779
+      }
+    ],
+    "12.7 Cài đặt `EvaluateOcr.load_labels` và `EvaluateOcr.run`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679819
+      }
+    ],
+    "13. Checkpoint: tầng application hoàn chỉnh": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679856
+      }
+    ],
+    "14.1 Tạo `src/bootstrap.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679894
+      }
+    ],
+    "14.2 Cài đặt `src/presentation/cli/run_b04_batch.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679932
+      }
+    ],
+    "14.3 Cài đặt `src/presentation/ui/page_b04_review.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183679979
+      }
+    ],
+    "15.1 Viết `tests/e2e/test_b04_end_to_end.py`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183680044
+      }
+    ],
+    "15.2 Kiểm tra độ phủ TC và cập nhật `.ai-context.md`": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183680081
+      }
+    ],
+    "16. Checkpoint cuối": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183680120
+      }
+    ],
+    "1. Khung dự án": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183823533
+      }
+    ],
+    "4. Kiểm tra kiến trúc và bảo vệ dữ liệu gốc": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183911755
+      }
+    ],
+    "6. OCR cục bộ": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183913415
+      }
+    ],
+    "7. Tách trường bằng Regex": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798183913877
+      }
+    ],
+    "5. Tiếp nhận và tiền xử lý ảnh": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184017313
+      }
+    ],
+    "8. Tệp đầu ra": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184017636
+      }
+    ],
+    "9. Cấu hình": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184148948
+      }
+    ],
+    "2. Quy tắc nghiệp vụ trong domain": [
+      {
+        "executionId": "85f195fe-61a5-4c2b-985b-6484465303c7",
+        "chatSessionId": "sess_96df2a19-85c0-4d57-b14f-7b8080348eb2",
+        "timestamp": 1798184231861
+      }
+    ]
+  }
+}
