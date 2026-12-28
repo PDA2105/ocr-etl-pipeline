@@ -1,26 +1,64 @@
-﻿# Secrets
-.env
-*.env.local
+# ==============================================================================
+# 1. Tài liệu ghi chú cá nhân / nội bộ (Không đẩy lên Git)
+# ==============================================================================
+docs/tech_stack.md
+.kiro/**/tasks.meta.json
 
-# Python
+# ==============================================================================
+# 2. Biến môi trường & Bí mật (Giữ lại .env.example làm mẫu)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.env.local
+.streamlit/secrets.toml
+
+# ==============================================================================
+# 3. Python Bytecode, Virtual Environments & Build Artifacts
+# ==============================================================================
 __pycache__/
 *.py[cod]
+*$py.class
 .venv/
+.venv*/
 venv/
+ENV/
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# ==============================================================================
+# 4. Kiểm thử, Linter, Type Checker & Logs
+# ==============================================================================
 .pytest_cache/
 .hypothesis/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
-*.egg-info/
+*.log
+tmp/
+temp/
 
-# Dữ liệu sinh ra (data/raw được giữ vì là dữ liệu giả lập bất biến)
+# ==============================================================================
+# 5. Dữ liệu sinh ra & Volume DB cục bộ (data/raw được giữ vì là mẫu bất biến)
+# ==============================================================================
 data/processed/
 data/reports/
+pgdata/
+postgres_data/
+*.dump
+*.sql.bak
 
-# IDE / OS
+# ==============================================================================
+# 6. IDE & Tệp tạm Hệ điều hành / Microsoft Office (Excel, Word lock files)
+# ==============================================================================
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+Desktop.ini
+~$*

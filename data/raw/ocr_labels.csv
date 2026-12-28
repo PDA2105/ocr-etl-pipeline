@@ -1,0 +1,61 @@
+doc_id,file_name,template_id,split_set,quality_type,invoice_no,date,vendor,total_vnd
+INV-001,dev/INV-001.png,TPL1,dev,clear,HD-2027-0001,2027-01-06,Công ty Cổ phần Phân phối Ánh Dương,2434000
+INV-002,dev/INV-002.png,TPL2,dev,clear,POS-2027-0002,2027-01-08,Đại lý Gia dụng Hùng Cường,5024000
+INV-003,dev/INV-003.png,TPL1,dev,clear,HD-2027-0003,2027-01-11,Công ty TNHH Nước giải khát Thanh Bình,3180500
+INV-004,dev/INV-004.png,TPL2,dev,hard,POS-2027-0004,2027-01-12,Đại lý Đồ uống & Bánh kẹo Phú Quý,1401000
+INV-005,dev/INV-005.png,TPL1,dev,hard,HD-2027-0005,2027-01-14,Công ty Cổ phần Dược mỹ phẩm Thảo Nguyên,5077000
+INV-006,dev/INV-006.png,TPL2,dev,clear,POS-2027-0006,2027-01-16,Cửa hàng Hóa mỹ phẩm Hương Sen,1893000
+INV-007,dev/INV-007.png,TPL1,dev,hard,HD-2027-0007,2027-01-18,Công ty Cổ phần Thiết bị Siêu thị Việt Hưng,4249500
+INV-008,dev/INV-008.png,TPL2,dev,hard,POS-2027-0008,2027-01-20,Siêu thị Tiện ích 24h Thanh Xuân,3752000
+INV-009,dev/INV-009.png,TPL1,dev,clear,HD-2027-0009,2027-01-23,Công ty Cổ phần Phân phối Ánh Dương,7951000
+INV-010,dev/INV-010.png,TPL2,dev,hard,POS-2027-0010,2027-01-24,Đại lý Gia dụng Hùng Cường,2850000
+INV-011,dev/INV-011.png,TPL1,dev,clear,HD-2027-0011,2027-01-27,Công ty TNHH Nước giải khát Thanh Bình,1244000
+INV-012,dev/INV-012.png,TPL2,dev,clear,POS-2027-0012,2027-01-29,Đại lý Đồ uống & Bánh kẹo Phú Quý,1841000
+INV-013,dev/INV-013.png,TPL1,dev,hard,HD-2027-0013,2027-01-31,Công ty Cổ phần Dược mỹ phẩm Thảo Nguyên,4116500
+INV-014,dev/INV-014.png,TPL2,dev,clear,POS-2027-0014,2027-02-01,Cửa hàng Hóa mỹ phẩm Hương Sen,2144000
+INV-015,dev/INV-015.png,TPL1,dev,clear,HD-2027-0015,2027-02-03,Công ty Cổ phần Thiết bị Siêu thị Việt Hưng,3923500
+INV-016,dev/INV-016.png,TPL2,dev,clear,POS-2027-0016,2027-02-05,Siêu thị Tiện ích 24h Thanh Xuân,2375000
+INV-017,dev/INV-017.png,TPL1,dev,hard,HD-2027-0017,2027-02-07,Công ty Cổ phần Phân phối Ánh Dương,2139000
+INV-018,dev/INV-018.png,TPL2,dev,hard,POS-2027-0018,2027-02-09,Đại lý Gia dụng Hùng Cường,781000
+INV-019,dev/INV-019.png,TPL1,dev,hard,HD-2027-0019,2027-02-12,Công ty TNHH Nước giải khát Thanh Bình,2770000
+INV-020,dev/INV-020.png,TPL2,dev,clear,POS-2027-0020,2027-02-14,Đại lý Đồ uống & Bánh kẹo Phú Quý,2262000
+INV-021,dev/INV-021.png,TPL1,dev,clear,HD-2027-0021,2027-02-15,Công ty Cổ phần Dược mỹ phẩm Thảo Nguyên,4414000
+INV-022,dev/INV-022.png,TPL2,dev,clear,POS-2027-0022,2027-02-17,Cửa hàng Hóa mỹ phẩm Hương Sen,819500
+INV-023,dev/INV-023.png,TPL1,dev,hard,HD-2027-0023,2027-02-19,Công ty Cổ phần Thiết bị Siêu thị Việt Hưng,2916000
+INV-024,dev/INV-024.png,TPL2,dev,hard,POS-2027-0024,2027-02-21,Siêu thị Tiện ích 24h Thanh Xuân,4944000
+INV-025,dev/INV-025.png,TPL1,dev,hard,HD-2027-0025,2027-02-23,Công ty Cổ phần Phân phối Ánh Dương,4908000
+INV-026,dev/INV-026.png,TPL2,dev,clear,POS-2027-0026,2027-02-26,Đại lý Gia dụng Hùng Cường,2000000
+INV-027,dev/INV-027.png,TPL1,dev,clear,HD-2027-0027,2027-02-27,Công ty TNHH Nước giải khát Thanh Bình,6293500
+INV-028,dev/INV-028.png,TPL2,dev,hard,POS-2027-0028,2027-03-02,Đại lý Đồ uống & Bánh kẹo Phú Quý,1984000
+INV-029,dev/INV-029.png,TPL1,dev,hard,HD-2027-0029,2027-03-03,Công ty Cổ phần Dược mỹ phẩm Thảo Nguyên,752000
+INV-030,dev/INV-030.png,TPL2,dev,hard,POS-2027-0030,2027-03-05,Cửa hàng Hóa mỹ phẩm Hương Sen,970000
+INV-031,dev/INV-031.png,TPL1,dev,clear,HD-2027-0031,2027-03-08,Công ty Cổ phần Thiết bị Siêu thị Việt Hưng,1116000
+INV-032,dev/INV-032.png,TPL2,dev,clear,POS-2027-0032,2027-03-09,Siêu thị Tiện ích 24h Thanh Xuân,3614000
+INV-033,dev/INV-033.png,TPL1,dev,hard,HD-2027-0033,2027-03-12,Công ty Cổ phần Phân phối Ánh Dương,6766000
+INV-034,dev/INV-034.png,TPL2,dev,clear,POS-2027-0034,2027-03-13,Đại lý Gia dụng Hùng Cường,3060000
+INV-035,dev/INV-035.png,TPL1,dev,clear,HD-2027-0035,2027-03-15,Công ty TNHH Nước giải khát Thanh Bình,5678000
+INV-036,dev/INV-036.png,TPL2,dev,clear,POS-2027-0036,2027-03-17,Đại lý Đồ uống & Bánh kẹo Phú Quý,1826000
+INV-037,dev/INV-037.png,TPL1,dev,clear,HD-2027-0037,2027-03-19,Công ty Cổ phần Dược mỹ phẩm Thảo Nguyên,1868000
+INV-038,dev/INV-038.png,TPL2,dev,clear,POS-2027-0038,2027-03-21,Cửa hàng Hóa mỹ phẩm Hương Sen,3548000
+INV-039,dev/INV-039.png,TPL1,dev,clear,HD-2027-0039,2027-03-24,Công ty Cổ phần Thiết bị Siêu thị Việt Hưng,5444000
+INV-040,dev/INV-040.png,TPL2,dev,clear,POS-2027-0040,2027-03-25,Siêu thị Tiện ích 24h Thanh Xuân,6457000
+INV-041,dev/INV-041.png,TPL1,dev,clear,HD-2027-0041,2027-03-27,Công ty Cổ phần Phân phối Ánh Dương,828000
+INV-042,dev/INV-042.png,TPL2,dev,hard,POS-2027-0042,2027-03-30,Đại lý Gia dụng Hùng Cường,3238000
+INV-043,test/INV-043.png,TPL1,test,hard,HDT-2027-0043,2027-04-01,Công ty Cổ phần Giấy & Văn phòng phẩm Đông Đô,590500
+INV-044,test/INV-044.png,TPL2,test,clear,POST-2027-0044,2027-04-02,Shop Đồ dùng Nhà bếp Minh Châu,4048000
+INV-045,test/INV-045.png,TPL1,test,clear,HDT-2027-0045,2027-04-05,Công ty Cổ phần Thực phẩm Đông lạnh Nam Việt,4274000
+INV-046,test/INV-046.png,TPL2,test,clear,POST-2027-0046,2027-04-06,Siêu thị Mini Gia Đình Việt,1948000
+INV-047,test/INV-047.png,TPL1,test,hard,HDT-2027-0047,2027-04-09,Công ty TNHH Thiết bị Văn phòng Hòa Phát,1584000
+INV-048,test/INV-048.png,TPL2,test,clear,POST-2027-0048,2027-04-10,Shop Phụ kiện & Thiết bị Số Hoàng Long,2508000
+INV-049,test/INV-049.png,TPL1,test,clear,HDT-2027-0049,2027-04-12,Công ty TNHH Vật tư Bán lẻ Tân Tiến,3572000
+INV-050,test/INV-050.png,TPL2,test,hard,POST-2027-0050,2027-04-15,Cửa hàng Điện nước & Kim khí Thành Đạt,2746000
+INV-051,test/INV-051.png,TPL1,test,hard,HDT-2027-0051,2027-04-16,Công ty Cổ phần Giấy & Văn phòng phẩm Đông Đô,2268000
+INV-052,test/INV-052.png,TPL2,test,hard,POST-2027-0052,2027-04-19,Shop Đồ dùng Nhà bếp Minh Châu,1183500
+INV-053,test/INV-053.png,TPL1,test,clear,HDT-2027-0053,2027-04-21,Công ty Cổ phần Thực phẩm Đông lạnh Nam Việt,911000
+INV-054,test/INV-054.png,TPL2,test,clear,POST-2027-0054,2027-04-23,Siêu thị Mini Gia Đình Việt,10318000
+INV-055,test/INV-055.png,TPL1,test,clear,HDT-2027-0055,2027-04-25,Công ty TNHH Thiết bị Văn phòng Hòa Phát,1423000
+INV-056,test/INV-056.png,TPL2,test,clear,POST-2027-0056,2027-04-27,Shop Phụ kiện & Thiết bị Số Hoàng Long,1683000
+INV-057,test/INV-057.png,TPL1,test,hard,HDT-2027-0057,2027-04-29,Công ty TNHH Vật tư Bán lẻ Tân Tiến,3124000
+INV-058,test/INV-058.png,TPL2,test,clear,POST-2027-0058,2027-04-30,Cửa hàng Điện nước & Kim khí Thành Đạt,1542000
+INV-059,test/INV-059.png,TPL1,test,clear,HDT-2027-0059,2027-05-02,Công ty Cổ phần Giấy & Văn phòng phẩm Đông Đô,5314000
+INV-060,test/INV-060.png,TPL2,test,hard,POST-2027-0060,2027-05-05,Shop Đồ dùng Nhà bếp Minh Châu,4029500
