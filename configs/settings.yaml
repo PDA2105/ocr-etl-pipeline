@@ -1,0 +1,61 @@
+# Cấu hình chung cho hệ thống OCR-to-ETL Pipeline
+# Lưu ý: Chuỗi kết nối PostgreSQL KHÔNG đặt trong YAML mà đọc từ biến môi trường DATABASE_DSN / TEST_DATABASE_DSN.
+# Địa chỉ Backend API cho ứng dụng ui/ đọc từ biến môi trường API_BASE_URL (mặc định http://127.0.0.1:8000).
+
+paths:
+  raw_root: data/raw
+  images_dir: data/raw/ocr_images
+  labels_csv: data/raw/ocr_labels.csv
+  sources_dir: data/raw/etl_sources
+  products_csv: data/raw/etl_sources/products.csv
+  schemas_dir: configs/schemas
+  preprocessed_dir: data/processed/ocr_preprocessed
+  ocr_text_dir: data/processed/ocr_text
+  invoices_csv: data/processed/ocr_invoices.csv
+  reports_dir: data/reports
+
+image:
+  min_width: 200
+  min_height: 200
+
+tesseract:
+  lang: "vie+eng"
+  psm: 6
+  cmd: null
+
+preprocess:
+  grayscale: true
+  binarize: true
+  threshold_method: "otsu"
+  deskew: true
+  max_deskew_degrees: 5.0
+
+field_labels:
+  invoice_no:
+    - "Số hóa đơn"
+    - "So hoa don"
+    - "Số HĐ"
+    - "So HD"
+    - "Mã hóa đơn"
+    - "Ma hoa don"
+  date:
+    - "Ngày"
+    - "Ngay"
+    - "Ngày lập"
+    - "Ngay lap"
+    - "Ngày HĐ"
+    - "Ngay HD"
+  vendor:
+    - "Đơn vị"
+    - "Don vi"
+    - "Tên đơn vị"
+    - "Ten don vi"
+    - "Nhà cung cấp"
+    - "Nha cung cap"
+  total_vnd:
+    - "Tổng tiền"
+    - "Tong tien"
+    - "Tổng cộng"
+    - "Tong cong"
+    - "Thành tiền"
+    - "Thanh tien"

@@ -2,68 +2,52 @@
 name: layered-arch-guard
 description: >-
   Enforce strict 4-layer Clean/Layered Architecture boundaries (domain,
-  application, infrastructure, presentation) when writing, reviewing, or
-  refactoring Python projects. Use whenever adding modules, creating use cases,
-  editing database repositories, building UI pages, or checking that business
-  logic does not leak into UI or infrastructure code.
+  application, infrastructure, presentation/{api,cli}) plus decoupled external
+  UI client (ui/) when writing, reviewing, or refactoring Python projects. Use
+  whenever adding modules, creating use cases, editing database repositories,
+  building FastAPI routers, or building Streamlit UI pages.
 ---
 
 # layered-arch-guard
 
-Enforce clean, one-way dependency boundaries across a 4-layer architecture (`presentation -> application -> domain <- infrastructure`) so business logic stays testable, isolated, and easy to swap.
-
-## When to Use
-
-- Adding new features, use cases, services, or repositories in a layered Python codebase.
-- Reviewing pull requests or refactored files for misplaced imports or mixed responsibilities.
-- Setting up folder structure for a new backend, data pipeline, or UI-backed application.
-- Resolving tight coupling between UI components, business rules, file I/O, or database queries.
+Enforce clean, one-way dependency boundaries across a 4-layer Backend (`src/presentation -> src/application -> src/domain <- src/infrastructure`) and a physically decoupled UI Client (`ui/` communicating strictly over HTTP REST API via `httpx`).
 
 ## Layer Rules and Allowed Imports
 
 Validate every created or modified file against these boundaries:
 
-### Domain (`src/domain/`)
+### 1. Domain (`src/domain/`)
 
 - **Responsibility:** pure business entities, value objects, constants, and validation rules.
 - **Allowed imports:** Python standard library only (`dataclasses`, `datetime`, `re`, `enum`, `typing`).
-- **Forbidden imports:** UI frameworks (Streamlit, FastAPI), data/image/ML libraries (`pandas`, OpenCV, Tesseract, `scikit-learn`), and database drivers (`psycopg`, SQLAlchemy, `sqlite3`).
-- **Why:** domain rules must remain fast to unit test and completely independent of external tools.
+- **Forbidden imports:** Web/UI frameworks (`fastapi`, `streamlit`, `httpx`), data/image/ML libraries (`pandas`, `cv2`, `PIL`, `pytesseract`), and database drivers (`psycopg`, `sqlalchemy`, `sqlite3`). No file/network I/O.
 
-### Application (`src/application/`)
+### 2. Application (`src/application/`)
 
-- **Responsibility:** use cases and workflow orchestration connecting domain rules to repository/service interfaces.
-- **Allowed imports:** `src/domain/` and abstractions/protocols.
-- **Forbidden imports:** raw SQL queries, direct filesystem writes outside injected services, and UI rendering code.
-- **Why:** use cases describe what the system does without locking into how data is stored or displayed.
+- **Responsibility:** use cases and workflow orchestration connecting domain rules to repository/service `Protocol` interfaces (`ports.py`).
+- **Allowed imports:** `src/domain/` and Python standard library (`pathlib`, `typing`, `dataclasses`, `datetime`).
+- **Forbidden imports:** `src/infrastructure/`, `src/presentation/`, `ui/`, raw SQL strings, `fastapi`, `streamlit`, `psycopg`, `pandas`, `cv2`.
 
-### Infrastructure (`src/infrastructure/`)
+### 3. Infrastructure (`src/infrastructure/`)
 
-- **Responsibility:** database repositories, SQL DDL/queries, transaction management, file readers/writers, external clients, OCR/image preprocessing, and parsers.
-- **Allowed imports:** `src/domain/`, `src/application/` interfaces, and third-party libraries (`pandas`, OpenCV, `psycopg`, SQLAlchemy, etc.).
-- **Why:** isolating external I/O here lets you swap storage engines (such as moving from SQLite to PostgreSQL) without rewriting domain or application logic.
+- **Responsibility:** PostgreSQL repositories (`psycopg` v3), SQL DDL/queries, transaction management, file readers/writers (guarded by `PathGuard`), YAML loaders, OpenCV image preprocessing, Tesseract client, and regex parsers.
+- **Allowed imports:** `src/domain/`, `src/application/` protocols, and third-party technical libraries (`psycopg`, `pandas`, `openpyxl`, `cv2`, `PIL`, `pytesseract`, `yaml`).
+- **Forbidden imports:** `src/presentation/`, `ui/`, `fastapi`, `streamlit`.
 
-### Presentation (`src/presentation/`)
+### 4. Presentation (`src/presentation/api/` & `src/presentation/cli/`)
 
-- **Responsibility:** UI pages (Streamlit/web), CLI entrypoints, request/response formatting, and user input capture.
-- **Allowed imports:** `src/application/` use cases and simple view DTOs.
-- **Forbidden imports:** direct database connections, raw SQL, regex parsing rules, or business validation logic.
-- **Why:** keeping UI thin avoids duplicating rules across CLI and web interfaces.
+- **Responsibility:** FastAPI RESTful endpoints (`/health`, `/api/v1/...`), Pydantic request/response schemas, HTTP exception mapping, and CLI batch entrypoints (`argparse`, standard exit codes `0/1/2`).
+- **Allowed imports:** `src/application/`, `src/domain.*.models`, `src/bootstrap`, `fastapi`, `pydantic`, standard library.
+- **Forbidden imports:** `src/infrastructure/`, `src/domain.*.rules`, `ui/`, `streamlit`, `psycopg`, `sqlalchemy`, `sqlite3`, `cv2`, `pytesseract`.
+
+### 5. Decoupled UI Client (`ui/`)
+
+- **Responsibility:** Streamlit web client (`ui/app.py`, `ui/api_client.py`, `ui/pages/*`) rendering data and sending user actions to FastAPI over HTTP (`API_BASE_URL`).
+- **Allowed imports:** `ui.*`, `streamlit`, `httpx`, standard library.
+- **Forbidden imports:** ANY `src.*` module, `psycopg`, `sqlalchemy`, `sqlite3`, `cv2`, `pytesseract`, or direct filesystem access to `data/`.
 
 ## Verification Workflow
 
-Before finishing any coding task, run this checklist:
-
-1. Inspect imports in every modified file under `src/domain/`, `src/application/`, `src/infrastructure/`, and `src/presentation/`.
-2. Flag and relocate any violating logic:
-   - Move SQL/file I/O out of `application/` or `presentation/` into `infrastructure/`.
-   - Move validation/calculation rules out of `presentation/` or `infrastructure/` into `domain/`.
-3. Verify the dependency direction flows strictly inward toward `domain/`: `presentation -> application -> domain <- infrastructure`.
-4. Run unit tests for `domain/` without starting databases or UI servers: `pytest tests/unit/`.
-5. Confirm linters and tests pass cleanly before marking the task done.
-
-## Gotchas
-
-- Avoid putting convenience `pandas.DataFrame` transformations inside `domain/`; convert rows into pure dataclasses in `infrastructure/` or at the boundary.
-- Avoid swallowing database errors in `infrastructure/` without raising clear domain/application exceptions so `presentation/` can report accurate status to the user.
-- Keep `configs/` and environment variables read in one place inside `infrastructure/` or entrypoint wiring, not scattered inside `domain/`.
+1. Inspect imports in every modified file under `src/` and `ui/`.
+2. Ensure `src/bootstrap.py` is the sole composition root wiring `src/infrastructure/` adapters into `src/application/` services.
+3. Run `pytest tests/unit/test_architecture.py -q` and `pytest tests/unit -q` without starting external DB or HTTP servers.
