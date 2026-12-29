@@ -42,17 +42,17 @@ Triển khai phân hệ OCR theo kiến trúc Backend 4 tầng (`src/`) + RESTfu
     - `PathGuard.is_protected` và `ensure_writable` chặn mọi đường dẫn trong `data/raw/`.
     - Kiểm thử `tests/unit/test_path_guard.py`.
 
-- [ ] 5. Hạ tầng xử lý ảnh, OCR, Regex, File I/O và Cấu hình
-  - [ ] 5.1 Cài đặt `ImagePreprocessor` (`inspect` và `preprocess`) trong `src/infrastructure/ocr/image_preprocessor.py`
+- [x] 5. Hạ tầng xử lý ảnh, OCR, Regex, File I/O và Cấu hình
+  - [x] 5.1 Cài đặt `ImagePreprocessor` (`inspect` và `preprocess`) trong `src/infrastructure/ocr/image_preprocessor.py`
     - Viết `tests/integration/test_ocr_ingest_preprocess.py`: `OCR_TC01`, `OCR_TC02`, `OCR_TC03`, `OCR_TC04` (SHA-256 ảnh gốc không đổi).
     - Chạy `pytest tests/integration/test_ocr_ingest_preprocess.py -q`.
-  - [ ] 5.2 Cài đặt `TesseractClient` trong `src/infrastructure/ocr/tesseract_client.py`
+  - [x] 5.2 Cài đặt `TesseractClient` trong `src/infrastructure/ocr/tesseract_client.py`
     - Viết `tests/integration/test_tesseract_client.py` (hỗ trợ guard `CI=true` không cho skip âm thầm): `OCR_TC05`, `OCR_TC06` và lỗi `OcrEngineError`.
     - Chạy `pytest tests/integration/test_tesseract_client.py -q`.
-  - [ ] 5.3 Cài đặt `RegexFieldParser` trong `src/infrastructure/ocr/regex_parser.py`
+  - [x] 5.3 Cài đặt `RegexFieldParser` trong `src/infrastructure/ocr/regex_parser.py`
     - Viết `tests/unit/test_regex_parser.py`: `OCR_TC07`, `OCR_TC08`, văn bản rỗng (`OCR_TC06` mức parser).
     - Chạy `pytest tests/unit/test_regex_parser.py -q`.
-  - [ ] 5.4 Cài đặt `FileIO` và `INVOICE_CSV_COLUMNS` trong `src/infrastructure/ocr/file_io.py`
+  - [x] 5.4 Cài đặt `FileIO` và `INVOICE_CSV_COLUMNS` trong `src/infrastructure/ocr/file_io.py`
     - Ghi nguyên tử qua tệp tạm + `PathGuard`, sắp xếp theo `doc_id`.
     - Viết `tests/unit/test_ocr_file_io.py`: `OCR_TC13`, chặn ghi vào `data/raw/`.
     - Chạy `pytest tests/unit/test_ocr_file_io.py -q`.
